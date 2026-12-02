@@ -29,22 +29,12 @@ jobs:
         uses: ./.github/actions/codeartifact-login
 
       - name: ⬢ Setup Node and PNPM
-        id: setup
         uses: pnpm/setup@a0881977cd8ea73b1ed212236c99ca10dcc80cf4 # v3.1.1
         with:
           node-version-file: .nvmrc
           cache: true
 
-      # Each check runs as long as setup succeeded, even if an earlier check failed,
-      # so a single run reports every problem.
-      - name: Formatting
-        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
-        run: pnpm run formatting
-
-      - name: Lint
-        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
-        run: pnpm run lint
-
-      - name: Unit tests (ESLint 9 + 10)
-        if: ${{ !cancelled() && steps.setup.outcome == 'success' }}
-        run: pnpm run test:unit
+      - parallel:
+          - run: pnpm run formatting
+          - run: pnpm run lint
+          - run: pnpm run test:unit
