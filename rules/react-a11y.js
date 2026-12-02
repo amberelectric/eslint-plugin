@@ -1,7 +1,7 @@
 module.exports = {
   plugins: [
     'jsx-a11y',
-    'react'
+    'react',
   ],
 
   parserOptions: {
@@ -125,7 +125,7 @@ module.exports = {
       labelAttributes: [],
       controlComponents: [],
       assert: 'both',
-      depth: 25
+      depth: 25,
     }],
 
     // require HTML element's lang prop to be valid
@@ -174,7 +174,7 @@ module.exports = {
         'onKeyPress',
         'onKeyDown',
         'onKeyUp',
-      ]
+      ],
     }],
 
     // WAI-ARIA roles should not be used to convert a non-interactive element to interactive
@@ -215,7 +215,7 @@ module.exports = {
         'onKeyPress',
         'onKeyDown',
         'onKeyUp',
-      ]
+      ],
     }],
 
     // Enforce that elements with ARIA roles must have all required attributes

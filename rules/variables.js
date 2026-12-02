@@ -21,12 +21,12 @@ module.exports = {
       {
         name: 'isFinite',
         message:
-          'Use Number.isFinite instead https://github.com/airbnb/javascript#standard-library--isfinite',
+          'Use Number.isFinite instead https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isFinite',
       },
       {
         name: 'isNaN',
         message:
-          'Use Number.isNaN instead https://github.com/airbnb/javascript#standard-library--isnan',
+          'Use Number.isNaN instead https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isNaN',
       },
     ].concat(confusingBrowserGlobals.map((g) => ({
       name: g,
@@ -55,5 +55,5 @@ module.exports = {
 
     // disallow use of variables before they are defined
     'no-use-before-define': ['error', { functions: true, classes: true, variables: true }],
-  }
+  },
 };

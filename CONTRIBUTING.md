@@ -12,7 +12,13 @@ pnpm install
 
 ### Testing
 
-To test the plugin locally:
+```bash
+pnpm test
+```
+
+This lints the repository with its own base config, then runs the test suite in `test/`. The suite lints the fixtures in `test/fixtures/` with every exported config against **both ESLint 10 and ESLint 9**. ESLint 9 is installed side by side as the `eslint-v9` npm alias, so a single run covers both majors.
+
+To lint only:
 
 ```bash
 pnpm run lint
@@ -21,7 +27,7 @@ pnpm run lint
 ### Structure
 
 ```
-eslint-plugin-airbnb/
+eslint-plugin/
 ├── configs/          # Flat config exports
 │   ├── base.js      # Base JavaScript/ES6 config
 │   ├── react.js     # React rules config
@@ -38,10 +44,12 @@ eslint-plugin-airbnb/
 │   ├── react.js
 │   ├── react-a11y.js
 │   └── react-hooks.js
+├── lib/
+│   └── compat.js    # ESLint 10 compatibility wrappers for older plugins
+├── test/            # node:test suite + fixtures (runs on ESLint 9 and 10)
 ├── index.js         # Main entry point (plugin export)
 ├── base.js          # Convenience export for base config
 ├── hooks.js         # Convenience export for hooks config
-├── legacy.js        # Legacy ESLint config support
 └── whitespace.js    # Whitespace-only rules
 ```
 
@@ -49,7 +57,13 @@ eslint-plugin-airbnb/
 
 1. **Modifying Rules**: Edit files in the `rules/` directory
 2. **Updating Configs**: Edit files in the `configs/` directory
-3. **Testing**: Use `pnpm run lint` to test changes
+3. **Testing**: Use `pnpm test` to test changes
+
+### ESLint compatibility
+
+ESLint 10 removed several deprecated rule `context` members (`context.getFilename()`, `context.getSourceCode()`, `context.parserOptions`, ...). `eslint-plugin-react` and `eslint-plugin-import` still use them, so `lib/compat.js` wraps both with `fixupPluginRules()` from `@eslint/compat`. `eslint-plugin-jsx-a11y` and `eslint-plugin-react-hooks` work on ESLint 10 as-is and are deliberately left unwrapped.
+
+When those plugins publish ESLint 10 compatible releases, bump the peer/dev dependencies, drop the wrapper in `lib/compat.js`, and check that `pnpm test` still passes.
 
 ### Versioning
 
@@ -70,7 +84,7 @@ The package is published to Amber's AWS CodeArtifact registry by the [Publish wo
    ```
 
 2. Open a PR with the bump and merge it to `main`.
-3. [Draft a new GitHub Release](https://github.com/amberelectric/eslint-plugin-airbnb/releases/new) from `main`, tagged with the new version (e.g. `v1.2.3`), and publish it.
+3. [Draft a new GitHub Release](https://github.com/amberelectric/eslint-plugin/releases/new) from `main`, tagged with the new version (e.g. `v1.2.3`), and publish it.
 
 > ℹ️ Publishing fails if that version already exists in CodeArtifact, so always bump `package.json` before cutting a release.
 

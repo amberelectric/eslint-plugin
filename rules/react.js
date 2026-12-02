@@ -42,7 +42,7 @@ module.exports = {
         'componentDidUpdate',
         'componentWillUnmount',
         'componentDidCatch',
-        'getSnapshotBeforeUpdate'
+        'getSnapshotBeforeUpdate',
       ],
     }],
 
@@ -50,7 +50,7 @@ module.exports = {
     // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/checked-requires-onchange-or-readonly.md
     'react/checked-requires-onchange-or-readonly': ['off', {
       ignoreMissingProperties: false,
-      ignoreExclusiveCheckedAttribute: false
+      ignoreExclusiveCheckedAttribute: false,
     }],
 
     // Prevent missing displayName in a React component definition
@@ -229,7 +229,7 @@ module.exports = {
     'react/prop-types': ['error', {
       ignore: [],
       customValidators: [],
-      skipUndeclared: false
+      skipUndeclared: false,
     }],
 
     // Prevent missing React when using JSX
@@ -287,11 +287,11 @@ module.exports = {
           'getSnapshotBeforeUpdate',
           'componentDidUpdate',
           'componentDidCatch',
-          'componentWillUnmount'
+          'componentWillUnmount',
         ],
         rendering: [
           '/^render.+$/',
-          'render'
+          'render',
         ],
       },
     }],
@@ -350,7 +350,7 @@ module.exports = {
 
     // Forbid certain elements
     // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/forbid-elements.md
-    'react/forbid-elements': ['off', { forbid: [], }],
+    'react/forbid-elements': ['off', { forbid: [] }],
 
     // Prevent problem with children and props.dangerouslySetInnerHTML
     // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/no-danger-with-children.md
@@ -490,12 +490,12 @@ module.exports = {
 
     // Enforce state initialization style
     // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/state-in-constructor.md
-    // TODO: set to "never" once babel-preset-airbnb supports public class fields
+    // TODO: consider "never" now that public class fields are standard (ES2022)
     'react/state-in-constructor': ['error', 'always'],
 
     // Enforces where React component static properties should be positioned
     // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/docs/rules/static-property-placement.md
-    // TODO: set to "static public field" once babel-preset-airbnb supports public class fields
+    // TODO: consider "static public field" now that public class fields are standard (ES2022)
     'react/static-property-placement': ['error', 'property assignment'],
 
     // Disallow JSX props spreading
@@ -590,7 +590,7 @@ module.exports = {
     // https://github.com/jsx-eslint/eslint-plugin-react/blob/66b58dd4864678eb869a7bf434c72ff7ac530eb1/docs/rules/sort-default-props.md
     // TODO: semver-major, enable?
     'react/sort-default-props': ['off', {
-      ignoreCase: false
+      ignoreCase: false,
     }],
 
     // https://github.com/jsx-eslint/eslint-plugin-react/blob/9668ee0762acd5c23f53cd3a372e2d8d9563944d/docs/rules/forward-ref-uses-ref.md
@@ -605,17 +605,17 @@ module.exports = {
   settings: {
     'import/resolver': {
       node: {
-        extensions: ['.js', '.jsx', '.json']
-      }
+        extensions: ['.js', '.jsx', '.json'],
+      },
     },
     react: {
       pragma: 'React',
       version: 'detect',
     },
     propWrapperFunctions: [
-      'forbidExtraProps', // https://www.npmjs.com/package/airbnb-prop-types
+      'forbidExtraProps', // forbidExtraProps() prop-types helper
       'exact', // https://www.npmjs.com/package/prop-types-exact
       'Object.freeze', // https://tc39.github.io/ecma262/#sec-object.freeze
     ],
-  }
+  },
 };
