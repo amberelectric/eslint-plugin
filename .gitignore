@@ -5,3 +5,4 @@ package-lock.json
 .envrc
 pnpm-debug.log*
 .DS_Store
+.prettiercache

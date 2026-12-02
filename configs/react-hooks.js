@@ -1,6 +1,6 @@
 // Flat config for @amberelectric/eslint-plugin React Hooks rules
-const reactHooksPlugin = require('eslint-plugin-react-hooks');
-const reactHooksRules = require('../rules/react-hooks');
+const reactHooksPlugin = require('eslint-plugin-react-hooks')
+const reactHooksRules = require('../rules/react-hooks')
 
 /**
  * @type {import('eslint').Linter.Config}
@@ -20,4 +20,4 @@ module.exports = {
   rules: {
     ...reactHooksRules.rules,
   },
-};
+}

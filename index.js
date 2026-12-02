@@ -1,8 +1,8 @@
 // @amberelectric/eslint-plugin: ESLint flat config entry point (ESLint 9 and 10+)
-const { name, version } = require('./package.json');
-const base = require('./configs/base');
-const react = require('./configs/react');
-const reactHooks = require('./configs/react-hooks');
+const { name, version } = require('./package.json')
+const base = require('./configs/base')
+const react = require('./configs/react')
+const reactHooks = require('./configs/react-hooks')
 
 /** @type {import('eslint').ESLint.Plugin} */
 const plugin = {
@@ -20,6 +20,6 @@ const plugin = {
     // Full recommended config (alias for react-hooks)
     recommended: [base, react, reactHooks],
   },
-};
+}
 
-module.exports = plugin;
+module.exports = plugin

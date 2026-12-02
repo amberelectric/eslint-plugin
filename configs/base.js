@@ -1,14 +1,14 @@
 // Flat config for @amberelectric/eslint-plugin base (JavaScript/ES6+) rules
-const globals = require('globals');
-const { importPlugin } = require('../lib/compat');
-const bestPractices = require('../rules/best-practices');
-const errors = require('../rules/errors');
-const node = require('../rules/node');
-const style = require('../rules/style');
-const variables = require('../rules/variables');
-const es6 = require('../rules/es6');
-const imports = require('../rules/imports');
-const strict = require('../rules/strict');
+const globals = require('globals')
+const { importPlugin } = require('../lib/compat')
+const bestPractices = require('../rules/best-practices')
+const errors = require('../rules/errors')
+const node = require('../rules/node')
+const style = require('../rules/style')
+const variables = require('../rules/variables')
+const es6 = require('../rules/es6')
+const imports = require('../rules/imports')
+const strict = require('../rules/strict')
 
 /**
  * @type {import('eslint').Linter.Config}
@@ -49,4 +49,4 @@ module.exports = {
       '\\.(coffee|scss|css|less|hbs|svg|json)$',
     ],
   },
-};
+}

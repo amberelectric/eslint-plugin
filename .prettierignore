@@ -1,0 +1,7 @@
+/node_modules/
+*.json
+pnpm-lock.yaml
+*.md
+
+# Local-only dirs
+.pnpm-store/

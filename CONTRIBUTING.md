@@ -16,13 +16,17 @@ pnpm install
 pnpm test
 ```
 
-This lints the repository with its own base config, then runs the test suite in `test/`. The suite lints the fixtures in `test/fixtures/` with every exported config against **both ESLint 10 and ESLint 9**. ESLint 9 is installed side by side as the `eslint-v9` npm alias, so a single run covers both majors.
+This runs all three checks that CI runs:
 
-To lint only:
+| Script | What it does |
+| --- | --- |
+| `pnpm run formatting` | Checks formatting with [Prettier](https://prettier.io) (same rules as amber-mobile). Fix with `pnpm run formatting:fix`. |
+| `pnpm run lint` | Lints the repository with its own base config (`eslint-config-prettier` turns off the rules that overlap with Prettier). Fix with `pnpm run lint:fix`. |
+| `pnpm run test:unit` | Runs the `node:test` suite in `test/`, which lints the fixtures in `test/fixtures/` with every exported config on **both ESLint 10 and ESLint 9**. ESLint 9 is installed side by side as the `eslint-v9` npm alias. |
 
-```bash
-pnpm run lint
-```
+### Continuous integration
+
+The [PR Status Checks workflow](.github/workflows/pr-status-checks.yml) runs formatting, lint and unit tests on every pull request. It installs dependencies from CodeArtifact through the shared [`codeartifact-login`](.github/actions/codeartifact-login/action.yml) action, which assumes the `oidc-amberelectric-codeartifact-read` role.
 
 ### Structure
 
@@ -44,6 +48,9 @@ eslint-plugin/
 │   ├── react.js
 │   ├── react-a11y.js
 │   └── react-hooks.js
+├── .github/
+│   ├── actions/     # Shared composite actions (CodeArtifact login)
+│   └── workflows/   # PR status checks + publish
 ├── lib/
 │   └── compat.js    # ESLint 10 compatibility wrappers for older plugins
 ├── test/            # node:test suite + fixtures (runs on ESLint 9 and 10)

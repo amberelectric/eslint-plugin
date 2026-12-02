@@ -1,8 +1,8 @@
 // Flat config for @amberelectric/eslint-plugin React and JSX a11y rules
-const jsxA11yPlugin = require('eslint-plugin-jsx-a11y');
-const { reactPlugin } = require('../lib/compat');
-const reactRules = require('../rules/react');
-const reactA11yRules = require('../rules/react-a11y');
+const jsxA11yPlugin = require('eslint-plugin-jsx-a11y')
+const { reactPlugin } = require('../lib/compat')
+const reactRules = require('../rules/react')
+const reactA11yRules = require('../rules/react-a11y')
 
 /**
  * @type {import('eslint').Linter.Config}
@@ -40,4 +40,4 @@ module.exports = {
       'Object.freeze', // https://tc39.github.io/ecma262/#sec-object.freeze
     ],
   },
-};
+}

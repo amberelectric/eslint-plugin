@@ -61,4 +61,4 @@ module.exports = [
   'react/jsx-space-before-closing',
   'react/jsx-tag-spacing',
   'react/jsx-wrap-multilines',
-];
+]

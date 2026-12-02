@@ -1,4 +1,4 @@
-const confusingBrowserGlobals = require('confusing-browser-globals');
+const confusingBrowserGlobals = require('confusing-browser-globals')
 
 module.exports = {
   rules: {
@@ -28,10 +28,12 @@ module.exports = {
         message:
           'Use Number.isNaN instead https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/isNaN',
       },
-    ].concat(confusingBrowserGlobals.map((g) => ({
-      name: g,
-      message: `Use window.${g} instead. https://github.com/facebook/create-react-app/blob/HEAD/packages/confusing-browser-globals/README.md`,
-    }))),
+    ].concat(
+      confusingBrowserGlobals.map((g) => ({
+        name: g,
+        message: `Use window.${g} instead. https://github.com/facebook/create-react-app/blob/HEAD/packages/confusing-browser-globals/README.md`,
+      }))
+    ),
 
     // disallow declaration of variables already declared in the outer scope
     'no-shadow': 'error',
@@ -51,9 +53,15 @@ module.exports = {
     'no-undefined': 'off',
 
     // disallow declaration of variables that are not used in the code
-    'no-unused-vars': ['error', { vars: 'all', args: 'after-used', ignoreRestSiblings: true }],
+    'no-unused-vars': [
+      'error',
+      { vars: 'all', args: 'after-used', ignoreRestSiblings: true },
+    ],
 
     // disallow use of variables before they are defined
-    'no-use-before-define': ['error', { functions: true, classes: true, variables: true }],
+    'no-use-before-define': [
+      'error',
+      { functions: true, classes: true, variables: true },
+    ],
   },
-};
+}
