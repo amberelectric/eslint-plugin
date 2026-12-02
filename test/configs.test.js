@@ -6,6 +6,10 @@ const path = require('node:path')
 const pkg = require('../package.json')
 const plugin = require('..')
 
+// Taken before any test loads `whitespace.js`, so a mutation made while that module
+// first evaluates is caught (a later `require` would just return the cached module).
+const baseRulesSnapshot = JSON.stringify(plugin.configs.base.rules)
+
 const root = path.join(__dirname, '..')
 const fixture = (name) => path.join(__dirname, 'fixtures', name)
 
@@ -65,6 +69,22 @@ eslintVersions.forEach(({ id, Linter, version }) => {
       })
     })
 
+    it('resolves and checks imports of local modules', () => {
+      const messages = lint(Linter, plugin.configs.base, fixture('imports.js'))
+      assert.deepEqual(
+        messages.filter((m) => !m.ruleId),
+        []
+      )
+      // import/named only reports once the resolver has found and parsed `./exports`.
+      const named = messages.filter((m) => m.ruleId === 'import/named')
+      assert.equal(named.length, 1, 'expected exactly one import/named report')
+      assert.match(named[0].message, /missing not found/)
+      assert.ok(
+        !ruleIds(messages).has('import/no-unresolved'),
+        'expected ./exports to resolve'
+      )
+    })
+
     ;['react', 'react-hooks', 'recommended'].forEach((name) => {
       it(`lints React code with "${name}" without crashing or parse errors`, () => {
         const messages = lint(Linter, plugin.configs[name], fixture('react.js'))
@@ -111,10 +131,9 @@ eslintVersions.forEach(({ id, Linter, version }) => {
 
 describe('whitespace config', () => {
   it('does not mutate the shared base config', () => {
-    const before = JSON.stringify(plugin.configs.base.rules)
     // eslint-disable-next-line global-require
     const whitespace = require('../whitespace')
-    assert.equal(JSON.stringify(plugin.configs.base.rules), before)
+    assert.equal(JSON.stringify(plugin.configs.base.rules), baseRulesSnapshot)
     assert.equal(plugin.configs.base.rules['no-var'], 'error')
     assert.equal(whitespace.rules['no-var'], 'warn')
     assert.deepEqual(whitespace.rules.indent, plugin.configs.base.rules.indent)
