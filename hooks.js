@@ -1,3 +1,3 @@
-// ESLint v9 Flat Config for React hooks
+// Flat config for React hooks
 
-module.exports = require('./configs/react-hooks');
+module.exports = require('./configs/react-hooks')

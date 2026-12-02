@@ -1,0 +1,40 @@
+name: PR Status Checks
+
+# Only runs on Pull Requests (creation & updates)
+on: [pull_request]
+
+permissions:
+  id-token: write
+  contents: read
+
+# Ensures Github CI only runs one instance of this workflow at a time for this branch
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  status-checks:
+    name: Status Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: 👀 Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Login to CodeArtifact
+        uses: ./.github/actions/codeartifact-login
+
+      - name: ⬢ Setup Node and PNPM
+        uses: pnpm/setup@a0881977cd8ea73b1ed212236c99ca10dcc80cf4 # v3.1.1
+        with:
+          node-version-file: .nvmrc
+          cache: true
+
+      - parallel:
+          - run: pnpm run formatting
+          - run: pnpm run lint
+          - run: pnpm run test:unit

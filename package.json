@@ -1,29 +1,43 @@
 {
-  "name": "@amberelectric/eslint-plugin-airbnb",
+  "name": "@amberelectric/eslint-plugin",
+  "version": "2.0.0",
+  "description": "Amber Electric's shareable ESLint flat configs for JavaScript and React, supporting ESLint 9 and 10+",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/amberelectric/eslint-plugin-airbnb.git"
+    "url": "git+https://github.com/amberelectric/eslint-plugin.git"
   },
+  "homepage": "https://github.com/amberelectric/eslint-plugin",
   "publishConfig": {
     "registry": "https://amber-630888660911.d.codeartifact.ap-southeast-2.amazonaws.com/npm/npm/"
   },
-  "version": "1.0.3",
   "packageManager": "pnpm@11.28.4",
-  "description": "A minimalistic, ESLint v9+ compatible fork of `eslint-config-airbnb`",
   "main": "index.js",
   "exports": {
     ".": "./index.js",
     "./base": "./base.js",
     "./hooks": "./hooks.js",
-    "./legacy": "./legacy.js",
     "./whitespace": "./whitespace.js",
     "./configs/*": "./configs/*.js",
     "./rules/*": "./rules/*.js",
     "./package.json": "./package.json"
   },
+  "files": [
+    "index.js",
+    "base.js",
+    "hooks.js",
+    "whitespace.js",
+    "whitespaceRules.js",
+    "lib/",
+    "configs/",
+    "rules/"
+  ],
   "scripts": {
     "lint": "eslint .",
-    "pretest": "pnpm run --silent lint"
+    "lint:fix": "eslint . --fix",
+    "formatting": "prettier --cache --cache-location .prettiercache -c .",
+    "formatting:fix": "prettier --cache --cache-location .prettiercache -w .",
+    "test:unit": "node --test test/*.test.js",
+    "test": "pnpm run --silent lint && pnpm run --silent formatting && pnpm run --silent test:unit"
   },
   "keywords": [
     "eslint",
@@ -45,19 +59,21 @@
   ],
   "author": "Tech Enablement @ Amber Electric",
   "license": "MIT",
-  "homepage": "https://github.com/amberelectric/eslint-plugin-airbnb",
   "dependencies": {
-    "confusing-browser-globals": "^1.0.11"
+    "@eslint/compat": "^2.1.1",
+    "confusing-browser-globals": "^1.0.11",
+    "globals": "^17.0.0"
   },
   "devDependencies": {
-    "eslint": ">= 9",
+    "eslint": "^10.12.0",
+    "eslint-config-prettier": "10.1.8",
     "eslint-plugin-import": "2.32.0",
     "eslint-plugin-jsx-a11y": "6.10.2",
     "eslint-plugin-react": "7.37.5",
-    "eslint-plugin-react-hooks": "7.0.1",
-    "globals": "^15.13.0",
-    "react": "19.2.0",
-    "safe-publish-latest": "2.0.0"
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-v9": "npm:eslint@^9.39.5",
+    "prettier": "3.10.1",
+    "react": "19.2.0"
   },
   "peerDependencies": {
     "eslint": ">= 9",
@@ -67,6 +83,6 @@
     "eslint-plugin-react-hooks": ">= 7"
   },
   "engines": {
-    "node": ">= 22"
+    "node": "^22.13.0 || >= 24"
   }
 }

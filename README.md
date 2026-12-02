@@ -1,129 +1,149 @@
-# eslint-plugin-airbnb
+# @amberelectric/eslint-plugin
 
-[Given the apparent abandonment of eslint-config-airbnb](https://github.com/airbnb/javascript/issues/2961), this repository exists with the sole purpose of allowing developers to migrate to ESLint v9 whilst still preserving the rules from Airbnb's JavaScript style guide.
+Amber Electric's shareable ESLint [flat configs](https://eslint.org/docs/latest/use/configure/configuration-files) for JavaScript and React projects.
 
-No updates will be made to this repository unless there is a significant reason to do so (i.e. support for future versions of ESLint).
+Supports **ESLint 9 and ESLint 10+**.
 
 ## Installation
 
 ```bash
-npm install --save-dev @amberelectric/eslint-plugin-airbnb eslint-plugin-import eslint-plugin-react eslint-plugin-react-hooks eslint-plugin-jsx-a11y eslint
+pnpm add -D @amberelectric/eslint-plugin eslint eslint-plugin-import eslint-plugin-react eslint-plugin-react-hooks eslint-plugin-jsx-a11y
 ```
+
+The package is published to Amber's AWS CodeArtifact registry. See **Using AWS CodeArtifact Repositories** in Notion if you haven't set that up yet.
+
+> [!NOTE]
+> **ESLint 10 and peer dependency warnings.** At the time of writing, `eslint-plugin-import`, `eslint-plugin-react` and `eslint-plugin-jsx-a11y` haven't published releases that list ESLint 10 in their `peerDependencies`. This plugin patches them at runtime with [`@eslint/compat`](https://www.npmjs.com/package/@eslint/compat), so they work. Expect the following:
+>
+> - **pnpm** prints an "unmet peer" warning, which is safe to ignore.
+> - **npm** may refuse to install (`ERESOLVE`). Add an override to your `package.json`:
+>
+>   ```json
+>   "overrides": {
+>     "eslint-plugin-import": { "eslint": "$eslint" },
+>     "eslint-plugin-react": { "eslint": "$eslint" },
+>     "eslint-plugin-jsx-a11y": { "eslint": "$eslint" }
+>   }
+>   ```
 
 ## Usage
 
-Create an `eslint.config.[mjs|js]` file in your project root:
+Create an `eslint.config.js` (or `.mjs`) in your project root:
 
 ```javascript
-const airbnbPlugin = require("@amberelectric/eslint-plugin-airbnb");
+// eslint.config.mjs
+import amber from '@amberelectric/eslint-plugin';
 
-module.exports = [
+export default [
   // For JavaScript/Node.js projects (base rules only)
-  airbnbPlugin.configs.base,
+  amber.configs.base,
 
-  // OR for React projects (includes base + React + React Hooks)
-  ...airbnbPlugin.configs.recommended,
+  // OR for React projects (base + React + JSX a11y + React Hooks)
+  ...amber.configs.recommended,
 
   // Your custom overrides
   {
     rules: {
-      // Your rule overrides here
+      // ...
     },
   },
 ];
 ```
 
-### Available Configs
-
-- `airbnbPlugin.configs.base` - Base JavaScript/ES6 rules (no React)
-- `airbnbPlugin.configs.react` - Base + React rules (array of configs)
-- `airbnbPlugin.configs['react-hooks']` - Base + React + React Hooks (array of configs)
-- `airbnbPlugin.configs.recommended` - Alias for `react-hooks` (array of configs)
-
-### Individual Config Imports
-
-You can also import individual configs:
+CommonJS works too:
 
 ```javascript
-const airbnbBase = require("@amberelectric/eslint-plugin-airbnb/base");
-const airbnbHooks = require("@amberelectric/eslint-plugin-airbnb/hooks");
+// eslint.config.js
+const amber = require('@amberelectric/eslint-plugin');
 
-module.exports = [
-  airbnbBase,
-  airbnbHooks,
-  // your overrides
+module.exports = [...amber.configs.recommended];
+```
+
+### Available configs
+
+| Config | Contents |
+| --- | --- |
+| `amber.configs.base` | Base JavaScript/ES2015+ rules, no React (a single config object) |
+| `amber.configs.react` | Base + React + JSX a11y rules (array) |
+| `amber.configs['react-hooks']` | Base + React + JSX a11y + React Hooks rules (array) |
+| `amber.configs.recommended` | Alias for `react-hooks` (array) |
+
+### Individual config imports
+
+```javascript
+import amberBase from '@amberelectric/eslint-plugin/base';
+import amberHooks from '@amberelectric/eslint-plugin/hooks';
+
+export default [amberBase, amberHooks];
+```
+
+### Whitespace-only config
+
+For projects that only want whitespace/formatting rules to fail the build: every other rule in the base config is downgraded to a warning.
+
+```javascript
+import whitespace from '@amberelectric/eslint-plugin/whitespace';
+
+export default [whitespace];
+```
+
+### Linting `.jsx` files
+
+Flat config only lints `.js`, `.mjs` and `.cjs` files by default. If you use `.jsx` files, add them:
+
+```javascript
+export default [...amber.configs.recommended, { files: ['**/*.jsx'] }];
+```
+
+### Combining with other configs that register `react` or `import`
+
+These configs register `eslint-plugin-react` and `eslint-plugin-import` under the `react` and `import` namespaces, wrapped with `fixupPluginRules()` from `@eslint/compat` (needed on ESLint 10). If you also use another shared config that registers the unwrapped plugin under the same name, ESLint reports `Cannot redefine plugin "react"`. Wrap that config with `fixupConfigRules()` from `@eslint/compat` so both refer to the same plugin object:
+
+```javascript
+import { fixupConfigRules } from '@eslint/compat';
+import reactPlugin from 'eslint-plugin-react';
+
+export default [
+  ...amber.configs.recommended,
+  ...fixupConfigRules(reactPlugin.configs.flat['jsx-runtime']),
 ];
 ```
 
-## Features
+You don't need to register the plugins yourself to override their rules. Add a `rules` block instead.
 
-- ✅ **ESLint v9 Flat Config Support** - Modern flat config format
-- ✅ **Comprehensive Rules** - Based on Airbnb's battle-tested style guide
-- ✅ **React Support** - Includes React, React Hooks, and JSX A11y rules
-- ✅ **Import Management** - Smart import/export linting
-- ✅ **Modern JavaScript** - ES6+ and latest ECMAScript features
+## Rule categories
 
-## Rule Categories
+### Base rules
 
-### Base Rules
+- **Best practices**: error prevention and code quality
+- **ES6**: modern JavaScript features
+- **Imports**: module import/export management
+- **Node.js**: Node.js specific rules
+- **Strict mode**: strict mode enforcement
+- **Style**: code formatting and consistency
+- **Variables**: variable declaration and usage
+- **Errors**: possible syntax and logic errors
 
-- **Best Practices** - Error prevention and code quality
-- **ES6** - Modern JavaScript features
-- **Imports** - Module import/export management
-- **Node.js** - Node.js specific rules
-- **Strict Mode** - Strict mode enforcement
-- **Style** - Code formatting and consistency
-- **Variables** - Variable declaration and usage
-- **Errors** - Possible syntax and logic errors
+### React rules
 
-### React Rules
+- **React**: React component best practices
+- **JSX a11y**: accessibility rules for JSX
+- **React Hooks**: Hooks best practices and lint rules
 
-- **React** - React component best practices
-- **JSX A11y** - Accessibility rules for JSX
-- **React Hooks** - Hooks best practices and lint rules
+## Upgrading from 1.x
 
-## Whitespace Rules
+2.0.0 is published under a new name, `@amberelectric/eslint-plugin`. To upgrade:
 
-For projects that only want to enforce whitespace/formatting rules as errors:
+1. Remove the 1.x package from your `devDependencies` and install `@amberelectric/eslint-plugin`.
+2. Update the `require`/`import` paths in your `eslint.config.*` file.
+3. If you imported `.../legacy`, remove it: ESLint 10 no longer supports eslintrc configs.
 
-```javascript
-const whitespace = require("@amberelectric/eslint-plugin-airbnb/whitespace");
-
-module.exports = [whitespace];
-```
-
-## Migrating from eslint-config-airbnb
-
-If you're migrating from `eslint-config-airbnb`:
-
-1. Uninstall old dependencies:
-
-   ```bash
-   npm uninstall eslint-config-airbnb eslint-config-airbnb-base
-   ```
-
-2. Install @amberelectric/eslint-plugin-airbnb:
-
-   ```bash
-   npm install --save-dev @amberelectric/eslint-plugin-airbnb
-   ```
-
-3. Update your ESLint config to use the flat config (see Usage above)
+Rule settings are unchanged from 1.x, except that the base config now parses the latest ECMAScript syntax (previously ES2018).
 
 ## Development
 
-```bash
-# Install dependencies
-pnpm install
-
-# Run linter
-pnpm run lint
-```
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-MIT
-
-## Credits
-
-This project is inspired by and based on [Airbnb's JavaScript Style Guide](https://github.com/airbnb/javascript) and their ESLint configurations.
+MIT. See [LICENSE.md](LICENSE.md).
